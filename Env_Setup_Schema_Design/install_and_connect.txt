@@ -1,0 +1,16 @@
+# Option A: Docker (recommended for learning)
+*********************************************
+
+        docker run --name mysql-learn \
+        -e MYSQL_ROOT_PASSWORD=root1234 \
+        -p 3306:3306 -d mysql:8.0
+ 
+# Connect via CLI
+*****************
+        mysql -h 127.0.0.1 -u root -p
+        
+# Option B: Direct install (Ubuntu/Debian)
+******************************************
+
+        sudo apt install mysql-server
+        sudo mysql_secure_installation

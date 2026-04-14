@@ -1,0 +1,27 @@
+Backup:
+******
+
+# consistent snapshot (InnoDB)
+# include stored procedures
+
+        mysqldump -h 127.0.0.1 -u root -p \
+        --single-transaction \
+        --routines \
+        --triggers \
+        --databases ecommerce > backup_$(date +%Y%m%d).sql
+        
+
+
+
+
+Restore:
+*******
+mysql -h 127.0.0.1 -u root -p ecommerce < backup_20240801.sql
+ 
+# ── Binary log for point-in-time recovery (in my.cnf) 
+# [mysqld]
+# log_bin = /var/log/mysql/mysql-bin.log
+# expire_logs_days = 7
+ 
+
+

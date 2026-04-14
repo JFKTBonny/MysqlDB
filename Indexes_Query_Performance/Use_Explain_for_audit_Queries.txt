@@ -1,0 +1,15 @@
+-- Prefix EXPLAIN before any SELECT
+EXPLAIN SELECT p.name, p.price
+FROM products p
+JOIN categories c ON p.category_id = c.id
+WHERE c.name = 'Electronics' AND p.is_active = TRUE;
+ 
+-- Key columns to read in the output:
+--  type  : 'ALL' = full scan (BAD), 'ref' / 'eq_ref' = index used (GOOD)
+--  key   : which index was chosen (NULL = none)
+--  rows  : estimated rows scanned (lower = better)
+--  Extra : 'Using where' / 'Using index' (GOOD), 'Using filesort' (potential issue)
+ 
+-- EXPLAIN ANALYZE runs the query and shows real timings (MySQL 8+)
+EXPLAIN ANALYZE
+SELECT * FROM orders WHERE customer_id = 1;

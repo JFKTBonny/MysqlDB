@@ -1,0 +1,25 @@
+join types
+***********
+Type	                             Returns
+****                                 ******* 
+INNER JOIN	                     Rows matching in both tables
+LEFT JOIN	                     All left + matching right (NULL if none)
+RIGHT JOIN	                     All right + matching left
+CROSS JOIN	                     Every combination (Cartesian)
+SELF JOIN	                     Table joined to itself
+
+examples
+********
+
+-- 3-table join
+        SELECT o.id, c.email, p.name, oi.quantity
+        FROM  order_items oi
+        JOIN  orders   o  ON oi.order_id   = o.id
+        JOIN  customers c  ON o.customer_id  = c.id
+        JOIN  products  p  ON oi.product_id  = p.id;
+
+-- Left join: include users with no orders
+        SELECT c.email, COUNT(o.id) AS orders
+        FROM  customers c
+        LEFT JOIN orders o ON c.id = o.customer_id
+        GROUP BY c.id;

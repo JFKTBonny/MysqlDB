@@ -1,0 +1,30 @@
+-- Subquery: customers who spent more than the average
+SELECT first_name, last_name FROM customers
+WHERE id IN (
+  SELECT o.customer_id
+  FROM orders o JOIN order_items oi ON o.id = oi.order_id
+  GROUP BY o.customer_id
+  HAVING SUM(oi.quantity * oi.unit_price) >
+    (SELECT AVG(total) FROM (
+       SELECT SUM(oi2.quantity * oi2.unit_price) AS total
+       FROM orders o2 JOIN order_items oi2 ON o2.id = oi2.order_id
+       GROUP BY o2.customer_id
+    ) sub)
+);
+ 
+-- CTE version (cleaner & reusable)
+WITH customer_totals AS (
+  SELECT o.customer_id,
+         SUM(oi.quantity * oi.unit_price) AS total_spent
+  FROM orders o
+  JOIN order_items oi ON o.id = oi.order_id
+  GROUP BY o.customer_id
+),
+avg_spend AS (
+  SELECT AVG(total_spent) AS avg_val FROM customer_totals
+)
+SELECT c.first_name, c.last_name, ct.total_spent
+
+FROM customer_totals ct
+JOIN customers c ON ct.customer_id = c.id
+JOIN avg_spend  a ON ct.total_spent > a.avg_val;

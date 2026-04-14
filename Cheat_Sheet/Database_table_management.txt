@@ -1,0 +1,26 @@
+databases
+*********
+
+CREATE DATABASE shop;
+USE shop;
+SHOW DATABASES;
+DROP DATABASE shop;
+
+tables
+******
+
+CREATE TABLE users (
+  id    INT         AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  age   INT         CHECK (age >= 0),
+  role  ENUM('admin','user') DEFAULT 'user',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE users ADD COLUMN phone VARCHAR(20);
+ALTER TABLE users DROP COLUMN phone;
+RENAME TABLE users TO customers;
+TRUNCATE TABLE users;  -- empty, keep structure
+DROP TABLE users;
+DESCRIBE users;        -- show columns
+SHOW CREATE TABLE users;

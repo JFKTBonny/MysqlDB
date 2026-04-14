@@ -1,0 +1,25 @@
+-- Simulate placing an order atomically
+START TRANSACTION;
+ 
+-- Step 1: Create the order record
+INSERT INTO orders (customer_id, status) VALUES (3, 'pending');
+SET @new_order_id = LAST_INSERT_ID();
+
+-- Step 2: Add order items
+INSERT INTO order_items (order_id, product_id, quantity, unit_price)
+VALUES (@new_order_id, 1, 2, 89.99);
+ 
+-- Step 3: Decrement stock (only if enough available)
+UPDATE products
+SET stock = stock - 2
+WHERE id = 1 AND stock >= 2;
+ 
+-- Verify the update affected exactly 1 row
+-- In application code: check ROW_COUNT() = 1, else ROLLBACK
+ 
+-- Step 4: Everything OK — persist changes
+COMMIT;
+ 
+-- If anything fails, undo everything:
+-- ROLLBACK;
+ 

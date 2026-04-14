@@ -1,0 +1,24 @@
+create & manage
+***************
+
+-- Single column
+CREATE INDEX idx_email ON users(email);
+
+-- Composite (order matters: filter col first)
+CREATE INDEX idx_cat_active ON products(category_id, is_active);
+
+-- Unique index
+CREATE UNIQUE INDEX idx_sku ON products(sku);
+
+-- Full-text search
+ALTER TABLE products
+  ADD FULLTEXT idx_name (name);
+
+SHOW INDEX FROM products;
+DROP INDEX idx_email ON users;
+
+explain query plan
+******************
+
+EXPLAIN SELECT * FROM products
+WHERE category_id = 2 AND is_active = 1;

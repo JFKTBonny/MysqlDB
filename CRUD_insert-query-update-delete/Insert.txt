@@ -1,0 +1,21 @@
+-- Seed categories
+INSERT INTO categories (name, description) VALUES
+  ('Electronics', 'Phones, laptops, and gadgets'),
+  ('Books',       'Fiction, non-fiction, and textbooks'),
+  ('Clothing',    'Men and women apparel');
+ 
+-- Seed products
+INSERT INTO products (category_id, name, price, stock) VALUES
+  (1, 'Wireless Headphones',   89.99, 45),
+  (1, 'Mechanical Keyboard',  129.00, 20),
+  (1, 'USB-C Hub',             34.50, 80),
+  (2, 'Clean Code (book)',     39.99, 12),
+  (2, 'The Pragmatic Programmer', 44.99, 8),
+  (3, 'Cotton T-Shirt',        19.99, 200),
+  (3, 'Running Shorts',        29.99, 150);
+ 
+-- Seed customers
+INSERT INTO customers (email, first_name, last_name, phone) VALUES
+  ('alice@mail.com', 'Alice', 'Martin',   '555-1001'),
+  ('bob@mail.com',   'Bob',   'Johnson',  '555-1002'),
+  ('carol@mail.com', 'Carol', 'Williams', NULL);

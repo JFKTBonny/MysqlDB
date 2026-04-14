@@ -1,0 +1,23 @@
+aggregate functions
+*******************
+
+Function	Returns
+COUNT(*)	Total row count
+COUNT(col)	Non-NULL count
+SUM(col)	Total of values
+AVG(col)	Mean value
+MIN / MAX(col)	Smallest / largest value
+GROUP_CONCAT(col)	Comma-joined values per group
+
+group by & having
+******************
+
+SELECT
+  category_id,
+  COUNT(*) AS total,
+  AVG(price) AS avg_price,
+  SUM(stock)  AS total_stock
+FROM  products
+GROUP BY category_id
+HAVING avg_price > 50   -- filter AFTER grouping
+ORDER BY total DESC;

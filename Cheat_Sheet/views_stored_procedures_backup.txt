@@ -1,0 +1,40 @@
+views
+*****
+
+CREATE VIEW v_active_products AS
+  SELECT id, name, price FROM products
+  WHERE is_active = 1 AND deleted_at IS NULL;
+
+SELECT * FROM v_active_products;
+DROP VIEW v_active_products;
+
+stored procedure
+****************
+
+DELIMITER //
+CREATE PROCEDURE get_user(IN p_id INT)
+BEGIN
+  SELECT * FROM users WHERE id = p_id;
+END //
+DELIMITER ;
+
+CALL get_user(1);
+
+backup & restore
+****************
+# Full backup
+*************
+
+mysqldump -h -u root -p \
+  --single-transaction shop > bak.sql
+
+# Restore
+*********
+
+mysql -h  -u root -p shop < bak.sql
+
+# Enable slow query log
+***********************
+
+SET GLOBAL slow_query_log = 'ON';
+SET GLOBAL long_query_time = 1;

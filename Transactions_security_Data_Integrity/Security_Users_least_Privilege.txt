@@ -1,0 +1,18 @@
+-- Create an application user (never use root in apps!)
+CREATE USER 'shop_app'@'%' IDENTIFIED BY 'StrongPassw0rd!';
+-- Grant only what the app needs
+GRANT SELECT, INSERT, UPDATE ON ecommerce.* TO 'shop_app'@'%';
+-- Do NOT grant DELETE or DROP to the app user
+ 
+-- Read-only user for analysts / reporting
+CREATE USER 'shop_analyst'@'localhost' IDENTIFIED BY 'AnalystPass!';
+GRANT SELECT ON ecommerce.* TO 'shop_analyst'@'localhost';
+ 
+-- Verify privileges
+SHOW GRANTS FOR 'shop_app'@'%';
+ 
+-- Revoke a privilege
+REVOKE INSERT ON ecommerce.* FROM 'shop_app'@'%';
+ 
+-- Remove a user entirely
+DROP USER 'shop_app'@'%';

@@ -1,0 +1,14 @@
+Type	                                Use for
+INT / BIGINT	                Whole numbers, IDs, counts
+DECIMAL(p,s)	                Exact money / prices
+FLOAT / DOUBLE	                Approximate scientific values
+VARCHAR(n)	                    Variable-length strings
+CHAR(n)	                        Fixed-length (e.g. codes)
+TEXT	                        Long content, no length limit
+BOOLEAN	                        TRUE / FALSE (alias TINYINT 1)
+DATE	                         YYYY-MM-DD
+DATETIME	                    YYYY-MM-DD HH:MM:SS
+TIMESTAMP	                    UTC, auto-updates on write
+ENUM('a','b')	                Fixed set of string values
+JSON	                        Semi-structured data (MySQL 5.7+)
+BLOB	                       Binary files (avoid if possible)

@@ -1,0 +1,23 @@
+-- All products
+SELECT * FROM products;
+-- Only name and price, cheapest first
+SELECT name, price FROM products ORDER BY price ASC;
+ 
+-- Products under $50 with stock remaining
+SELECT name, price, stock
+FROM products
+WHERE price < 50 AND stock > 0;
+ 
+-- Electronics only, most expensive first
+SELECT p.name, p.price
+FROM products p
+JOIN categories c ON p.category_id = c.id
+WHERE c.name = 'Electronics'
+ORDER BY p.price DESC;
+ 
+-- Wildcard search
+SELECT * FROM products WHERE name LIKE '%keyboard%';
+ 
+-- Paginate: page 2 with 3 results per page
+SELECT name, price FROM products
+ORDER BY id LIMIT 3 OFFSET 3;

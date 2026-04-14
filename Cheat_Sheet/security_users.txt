@@ -1,0 +1,31 @@
+user management
+***************
+
+-- Create user (never use root in apps)
+CREATE USER 'app'@'%'
+  IDENTIFIED BY 'StrongP@ss1!';
+
+-- Least-privilege grants
+GRANT SELECT, INSERT, UPDATE
+  ON shop.* TO 'app'@'%';
+
+-- Read-only analyst
+GRANT SELECT ON shop.* TO 'analyst'@'localhost';
+
+SHOW GRANTS FOR 'app'@'%';
+REVOKE DELETE ON shop.* FROM 'app'@'%';
+DROP USER 'app'@'%';
+
+
+sql injection — always use parameterized queries
+*************
+
+-- NEVER concatenate user input:
+-- "SELECT * FROM users WHERE id=" + input
+
+-- SAFE: prepared statement (Python example)
+-- cursor.execute(
+--   "SELECT * FROM users WHERE id=%s", (id,)
+-- )
+
+Never grant DROP, TRUNCATE, or GRANT to application users.

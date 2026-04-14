@@ -1,0 +1,18 @@
+-- Enable slow query log at runtime
+SET GLOBAL slow_query_log     = 'ON';
+SET GLOBAL long_query_time    = 1;        -- log queries > 1 second
+SET GLOBAL slow_query_log_file = '/var/log/mysql/slow.log';
+ 
+-- Check current settings
+SHOW VARIABLES LIKE 'slow_query%';
+SHOW VARIABLES LIKE 'long_query_time';
+ 
+-- View real-time process list
+SHOW PROCESSLIST;
+ 
+-- Kill a long-running query (use the Id from PROCESSLIST)
+KILL QUERY 42;
+ 
+-- Review the slow log with mysqldumpslow
+# mysqldumpslow -s t -t 10 /var/log/mysql/slow.log
+# -s t = sort by total time, -t 10 = top 10 queries

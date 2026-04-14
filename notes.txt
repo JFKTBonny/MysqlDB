@@ -1,0 +1,147 @@
+############################################################
+####################  MysqlDB ##############################
+############################################################
+  core Concepts:
+  *************
+        - Relational model:  data stored in tables with rows and columns; tables relate via keys...
+        - ACID properties:  Atomicity, Consistency, Isolation, Durability( guarantees reliable transactions).....
+        - schema: the plueprint/structure of your database(tables,columns,types, constraints)...
+
+  Data Types:
+  **********
+        Category                                               Types
+        ********                                               *****
+        Numeric                                         INT, BIGINT, DECIMAL, FLOAT
+        String                                          VARCHAR, CHAR, TEXT, ENUM
+        Date/Time                                       DATE, DATETIME, TIMESTAMP, TIMESTAMP
+        Binary                                          BLOB, Binary
+        
+
+SQL Fundamentals(CRUD):
+**********************
+
+        -- Create:
+
+        INSERT INTO users (name, email) VALUES ('Alice', 'alice@example.com');
+
+        -- Read
+        SELECT name, email FROM users WHERE age > 25 ORDER BY name LIMIT 10;
+
+        -- Update
+        UPDATE users SET email = 'new@email.com' WHERE id = 1;
+
+        -- Delete
+        DELETE FROM users WHERE id = 1;
+
+Keys & constraints:
+******************
+- PRIMARY KEY: uniquely identifies each row
+- FOREIGN KEY: links two tables, enforces referential integrity...
+- UNIQUE:      no duplicate values in a column
+- NOT NULL: column must have a value
+- DEFAULT: fallback value if none provided
+- CHECK:  validates values against a condition
+
+Joins:
+*****
+        INNER JOIN   -- only matching rows in both tables
+        LEFT JOIN    -- all rows from left + matching from right
+        RIGHT JOIN   -- all rows from right + matching from left
+        FULL JOIN    -- all rows from both (use UNION in MySQL)
+        SELF JOIN    -- table joined with itself
+
+Indexes:
+*******
+      -  Speed up SELECT queries dramatically
+                  ******
+      -  Types: PRIMARY, UNIQUE, FULLTEXT, COMPOSITE
+                *******  ******  ********  *********
+      -  Trade-off: faster reads, slower writes — don't over-index
+
+      -  Use EXPLAIN to see if indexes are being used  
+             ******* 
+
+ CREATE INDEX idx_email ON users(email);
+ EXPLAIN SELECT * FROM users WHERE email = 'a@b.com';    
+
+transactions:
+************
+Use transactions whenever multiple operations must succeed or fail together...
+ sql
+ ---
+ 
+        START TRANSACTION;
+            UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+            UPDATE accounts SET balance = balance + 500 WHERE id = 2;
+        COMMIT;   -- or ROLLBACK if something fails        
+
+Normalization:
+*************
+Normalize to reduce redundancy; sometimes denormalize intentionally for performance...
+Form                                          Rule
+****                                          ****
+        1NF                             Atomic values, no repeating groups
+        2NF                             No partial dependencies on composite keys
+        3NF                             No transitive dependencies 
+
+Aggregate Functions & Grouping
+******************************
+Key functions: COUNT, SUM, AVG, MIN, MAX
+               *****  ***  ***  ***  ***
+
+        SELECT department, COUNT(*), AVG(salary), MAX(salary)
+        FROM employees
+        GROUP BY department
+        HAVING AVG(salary) > 50000;  
+
+Subqueries & CTEs:
+*****************
+        -- Subquery
+        SELECT * FROM orders WHERE user_id IN (SELECT id FROM users WHERE country = 'US');
+
+        -- CTE (cleaner, reusable)
+        WITH active_users AS (
+        SELECT id FROM users WHERE status = 'active'
+        )
+        SELECT * FROM orders WHERE user_id IN (SELECT id FROM active_users);   
+
+Storage Engines:
+*************** 
+InnoDB (default) — supports transactions, foreign keys, row-level locking 
+******
+MyISAM — faster reads, no transactions, table-level locking
+******
+Stick with InnoDB for most use cases  
+           ******
+
+Performance & Optimization:
+**************************
+    Use EXPLAIN to analyze query plans
+        *******
+    Avoid SELECT * — only fetch needed columns
+          ******
+    Avoid functions on indexed columns in WHERE clauses
+                                          *****    
+    Use connection pooling in applications
+
+    Monitor slow queries via slow_query_log  
+                             **************
+
+Security Essentials:
+*******************
+    1- Never store plain-text passwords —->> use hashing (bcrypt, etc.)
+
+    2- Use least-privilege principle for DB users
+
+    3- Always use parameterized queries to prevent SQL injection
+
+    4- Restrict remote root access  
+
+Backup & Recovery:
+******************
+bash#  
+        # Backup
+        mysqldump -u root -p mydb > backup.sql
+
+        # Restore
+        mysql -u root -p mydb < backup.sql                                                                   

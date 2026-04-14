@@ -1,0 +1,23 @@
+-- SQL injection is the #1 database vulnerability. 
+-- The fix is always parameterized queries — 
+-- Never string-concatenate user input into SQL.
+
+-- ❌ DANGEROUS — never do this in application code:
+-- query = "SELECT * FROM customers WHERE email = '" + user_input + "'"
+-- Attacker input: ' OR '1'='1  →  returns ALL customers!
+ 
+-- ✅ SAFE — use prepared statements (shown in Python):
+-- cursor.execute("SELECT * FROM customers WHERE email = %s", (user_input,))
+ 
+-- MySQL stored procedure with parameterized input (server-side safety)
+DELIMITER //
+CREATE PROCEDURE get_customer_by_email(IN p_email VARCHAR(150))
+BEGIN
+  SELECT id, first_name, last_name, email
+  FROM customers
+  WHERE email = p_email;
+END //
+DELIMITER ;
+ 
+-- Call it safely
+CALL get_customer_by_email('alice@mail.com');

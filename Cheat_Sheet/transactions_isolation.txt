@@ -1,0 +1,36 @@
+basic transaction
+*****************
+
+START TRANSACTION;
+
+UPDATE accounts
+  SET balance = balance - 100
+  WHERE id = 1;
+
+UPDATE accounts
+  SET balance = balance + 100
+  WHERE id = 2;
+
+COMMIT;    -- persist both
+-- ROLLBACK; -- undo both on error
+
+savepoints
+**********
+
+SAVEPOINT sp1;
+-- do some work
+ROLLBACK TO sp1;  -- partial undo
+RELEASE SAVEPOINT sp1;
+
+isolation levels
+****************
+
+Level	                               Behaviour
+*****                                  *********
+READ UNCOMMITTED	             Dirty reads possible
+READ COMMITTED	                 Only committed data visible
+REPEATABLE READ	                 Default — consistent reads in TX
+SERIALIZABLE	                 Fully isolated, lowest throughput
+
+SET SESSION TRANSACTION ISOLATION LEVEL
+  READ COMMITTED;

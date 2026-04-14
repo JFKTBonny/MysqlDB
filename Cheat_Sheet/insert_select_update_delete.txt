@@ -1,0 +1,31 @@
+insert
+******
+
+INSERT INTO users (email, age) VALUES
+  ('alice@x.com', 30),
+  ('bob@x.com',   25);
+
+-- Insert or update on duplicate key
+INSERT INTO counters (id, hits) VALUES (1, 1)
+ON DUPLICATE KEY UPDATE hits = hits + 1;
+
+select
+******
+
+SELECT id, email FROM users
+WHERE  age > 18 AND role = 'user'
+ORDER BY email ASC
+LIMIT  10 OFFSET 20;  -- page 3
+
+SELECT DISTINCT role FROM users;
+SELECT * FROM users WHERE email LIKE '%@gmail%';
+SELECT * FROM users WHERE id IN (1,2,5);
+SELECT * FROM users WHERE phone IS NULL;
+
+update & delete
+***************
+
+UPDATE users SET age = age + 1 WHERE id = 3;
+DELETE FROM users WHERE id = 3;
+
+NB: Always run SELECT with the same WHERE before UPDATE / DELETE.

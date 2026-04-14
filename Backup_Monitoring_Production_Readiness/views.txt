@@ -1,0 +1,19 @@
+-- Create a reusable view for order summaries
+CREATE VIEW v_order_summary AS
+SELECT
+  o.id           AS order_id,
+  o.status,
+  o.created_at,
+  c.email,
+  CONCAT(c.first_name, ' ', c.last_name)  AS customer_name,
+  COUNT(oi.id)                            AS item_count,
+  SUM(oi.quantity * oi.unit_price)        AS order_total
+FROM orders o
+JOIN customers   c  ON o.customer_id  = c.id
+JOIN order_items oi ON o.id           = oi.order_id
+GROUP BY o.id, o.status, o.created_at, c.email, c.first_name, c.last_name;
+ 
+-- Use the view like a regular table
+
+SELECT * FROM v_order_summary WHERE order_total > 100 ORDER BY created_at DESC;
+SELECT customer_name, SUM(order_total) FROM v_order_summary GROUP BY customer_name;

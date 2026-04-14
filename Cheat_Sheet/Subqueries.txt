@@ -1,0 +1,28 @@
+subquery
+********
+
+SELECT * FROM products
+WHERE price > (
+  SELECT AVG(price) FROM products
+);
+
+-- IN subquery
+SELECT email FROM customers
+WHERE id IN (
+  SELECT customer_id FROM orders
+  WHERE status = 'paid'
+);
+
+CTE (common table expression)
+*****************************
+
+WITH top_customers AS (
+  SELECT customer_id,
+    SUM(total) AS spent
+  FROM orders
+  GROUP BY customer_id
+  HAVING spent > 500
+)
+SELECT c.email, t.spent
+FROM  customers c
+JOIN  top_customers t ON c.id = t.customer_id;

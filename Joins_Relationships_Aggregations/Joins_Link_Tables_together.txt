@@ -1,0 +1,25 @@
+-- INNER JOIN: orders with their customer names
+SELECT o.id AS order_id, c.first_name, c.last_name, o.status, o.created_at
+FROM orders o
+INNER JOIN customers c ON o.customer_id = c.id;
+ 
+-- Full order detail (3-table join)
+SELECT
+  o.id           AS order_id,
+  c.email,
+  p.name         AS product,
+  oi.quantity,
+  oi.unit_price,
+  (oi.quantity * oi.unit_price) AS line_total
+FROM order_items oi
+JOIN orders   o ON oi.order_id   = o.id
+JOIN customers c ON o.customer_id = c.id
+JOIN products  p ON oi.product_id = p.id
+ORDER BY o.id, p.name;
+ 
+-- LEFT JOIN: customers even if they have no orders
+SELECT c.first_name, c.last_name, COUNT(o.id) AS order_count
+
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+GROUP BY c.id, c.first_name, c.last_name;

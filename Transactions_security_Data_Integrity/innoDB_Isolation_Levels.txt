@@ -1,0 +1,5 @@
+-- Check current isolation level
+SELECT @@transaction_isolation;
+ 
+-- Set for current session only
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
